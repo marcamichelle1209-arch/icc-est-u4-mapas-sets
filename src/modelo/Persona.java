@@ -1,8 +1,9 @@
 package modelo;
 
-public class Persona  implements Comparable{
+public class Persona  {
     private String nombre;
     private int edad;
+
     public Persona(String nombre, int edad) {
         this.nombre = nombre;
         this.edad = edad;
@@ -23,10 +24,5 @@ public class Persona  implements Comparable{
     public String toString() {
         return "Persona [nombre=" + nombre + ", edad=" + edad + "]";
     }
-    @Override
-    public int compareTo(Object o) {
-        
-        return ();
-    
-    
+  
 }

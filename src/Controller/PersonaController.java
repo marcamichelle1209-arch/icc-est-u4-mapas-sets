@@ -1,5 +1,4 @@
 package Controller;
-
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -12,14 +11,14 @@ import modelo.Persona;
 public class PersonaController {
     
     public Set<Persona> filtrarYOrdenar(List<Persona> personas ,int edad){
-        // en esta le hace la funcion
-    Set<Persona> personasFiltradas = new TreeSet<>(p1,p2)->{
+        
+    Set<Persona> personasFiltradas = new TreeSet<>((p1,p2) -> {    // en esta le hace la funcion
         int compEdad = Integer.compare(p2.getEdad(),p1.getEdad());
         if (compEdad!=0) {
             return compEdad;
         }
-        return p2.getNombre().compareToIgnoreCase(p1.getNombre());
-    } 
+        return p1.getNombre().compareToIgnoreCase(p2.getNombre());//ignora mayusculas
+    });
     
    
      for(Persona persona: personas){
@@ -28,28 +27,32 @@ public class PersonaController {
         }
      }
      return personasFiltradas;
-    
-    }
+ }
 
-    public Map<String, Set<Persona>> agruparPorRangoEdad(List<Persona> personas){
+
+     //.split("");[0]
+    //.trim();-> elimina espacios del inicio y final de un string
+    public Map<String, Set<String>> agruparPorRangoEdad(List<Persona> personas){
         Map<String, Set<String>> personasAgrupadas = new TreeMap<>();
-//.split("");[0]
-//.trim();-> elimina espacios del inicio y final de un string
-
        
-        personasAgrupadas.put("Joven", new LinkedHashSet<String>());
+        // aqui estoy agregando los tres grupos
+        personasAgrupadas.put("JOVEN", new LinkedHashSet<String>());
+        personasAgrupadas.put("ADULTO", new LinkedHashSet<String>());
+        personasAgrupadas.put("MAYOR", new LinkedHashSet<String>());
 
         for (Persona persona : personas) {
             //obtener el listado 
-            if (persona.getEdad()<30) {
                 String primerNombre = persona.getNombre().split(" ")[0];
         
-        }
-        else if (persona.getEdad()>59) {
-            agruparPorRangoEdad.
-        } else {
-            
+                if (persona.getEdad()<30) {
+                    personasAgrupadas.get("JOVEN").add(primerNombre);
+                }else if (persona.getEdad()<60) {
+                    personasAgrupadas.get("ADULTO").add(primerNombre);
+                } else {
+                    personasAgrupadas.get("MAYOR").add(primerNombre);
+                }
         }
         return personasAgrupadas;
     }
+    
 }
